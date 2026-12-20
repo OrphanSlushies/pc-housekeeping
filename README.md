@@ -20,3 +20,6 @@ The app updates itself from a watched folder and can take its name and icon from
 - `test/` has unit tests (`node --test test/lib.test.js`).
 
 Archive copy, version 1.3.1.
+
+## License
+MIT. See [LICENSE](LICENSE).
