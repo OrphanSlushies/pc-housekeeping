@@ -1,0 +1,10 @@
+const Module = require('module');
+const orig = Module._load;
+Module._load = function (req, ...a) { if (req === 'electron') return { app: {}, BrowserWindow: class {}, ipcMain: { handle() {} }, shell: {} }; return orig.call(this, req, ...a); };
+process.env.HK_TEST = '1';
+const m = require('../app/main.js');
+const fs = require('fs');
+const scripts = { WU_LIST: m.WU_LIST, NV_INFO: m.NV_INFO, APPS_LIST: m.APPS_LIST, RB_QUERY: m.RB_QUERY, RB_EMPTY: m.RB_EMPTY, WU_INSTALL: m.wuInstallScript(["a'b", 'c']), STARTUP_LIST: m.STARTUP_LIST, DRIVERS_LIST: m.DRIVERS_LIST, ST_OFF: m.startupSetScript('HKCU','Run',"Disc'ord",false), ST_ON: m.startupSetScript('HKLM','StartupFolder','x.lnk',true), UNINST: `$p = Start-Process -FilePath ${m.psStr("C:\\P F\\x.exe")} -ArgumentList ${m.psStr("/S /x 'y'")} -Wait -PassThru\n'@@R ' + [int]$p.ExitCode` };
+fs.mkdirSync('/tmp/ps', { recursive: true });
+for (const [k, v] of Object.entries(scripts)) fs.writeFileSync(`/tmp/ps/${k}.ps1`, v);
+console.log(Object.keys(scripts).join(' '));

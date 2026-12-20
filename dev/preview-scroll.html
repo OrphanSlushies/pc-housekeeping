@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PC Housekeeping</title>
+  <link rel="stylesheet" href="../app/ui/app.css">
+  <link rel="stylesheet" href="../app/ui/theme-clean.css">
+  <script src="mock.js"></script><script src="../app/ui/theme.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 10h4M15 14h4M5 18v2M19 18v2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v8M8.5 11.5 12 8l3.5 3.5"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24"><path d="M19 3 11.5 10.5"/><path d="M9.5 9.5 14.5 14.5"/><path d="M9.5 9.5c-3 .5-5 2.5-6.5 7.5l4 4c5-1.5 7-3.5 7.5-6.5"/><path d="M6 14.5 9.5 18"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 11 4 4M14 11l-4 4"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  </svg>
+
+  <div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <div class="titlebar">
+    <img id="tbIcon" src="../app/ui/icons/icon64.png" alt="">
+    <span class="t" id="tbName">PC Housekeeping</span>
+    <span id="adminBadge" class="badge hidden"></span>
+    <span class="tb-sp"></span>
+    <div class="wc">
+      <button id="wcMin" title="Minimize"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></button>
+      <button id="wcMax" title="Maximize"><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></button>
+      <button id="wcClose" class="close" title="Close"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></button>
+    </div>
+  </div>
+
+  <div class="shell">
+    <nav class="glass side" id="nav">
+      <button class="nav on" data-view="overview"><svg class="i"><use href="#i-home"/></svg>Overview</button>
+      <button class="nav" data-view="wu"><svg class="i"><use href="#i-win"/></svg>Windows Update<span class="n" id="nWu"></span></button>
+      <button class="nav" data-view="nv"><svg class="i"><use href="#i-gpu"/></svg>NVIDIA driver<span class="n" id="nNv"></span></button>
+      <button class="nav" data-view="drv"><svg class="i"><use href="#i-chip"/></svg>Drivers<span class="n" id="nDrv"></span></button>
+      <button class="nav" data-view="wg"><svg class="i"><use href="#i-up"/></svg>App updates<span class="n" id="nWg"></span></button>
+      <button class="nav" data-view="apps"><svg class="i"><use href="#i-apps"/></svg>Installed apps</button>
+      <button class="nav" data-view="startup"><svg class="i"><use href="#i-power"/></svg>Startup apps</button>
+      <button class="nav" data-view="clean"><svg class="i"><use href="#i-broom"/></svg>Clean up</button>
+      <button class="nav" data-view="cache"><svg class="i"><use href="#i-image"/></svg>Cache viewer</button>
+      <div class="sp"></div>
+      <button class="nav" id="settingsBtn"><svg class="i"><use href="#i-gear"/></svg>Settings</button>
+      <div class="foot" id="verFoot"></div>
+    </nav>
+
+    <div class="main" id="main">
+      <section id="updateBar" class="glass update-bar hidden" role="status">
+        <span class="msg">🎉 <span class="brand-name">PC Housekeeping</span> <b id="updVer"></b> is ready to install. <a id="updNotesBtn">What's new</a></span>
+        <span class="update-actions">
+          <button class="btn ghost sm" id="updLater" type="button">Later</button>
+          <button class="btn primary sm" id="updBtn" type="button">Install update</button>
+        </span>
+        <pre id="updNotes" class="notes hidden"></pre>
+      </section>
+
+      <!-- Overview -->
+      <section class="view on" id="v-overview">
+        <div class="glass hero">
+          <div class="grow">
+            <div class="big" id="ovTitle">Let's tidy up this PC</div>
+            <div class="muted" id="ovSub">Check for updates and see how much space you can free.</div>
+          </div>
+          <button class="btn primary" id="checkAll"><svg class="i"><use href="#i-refresh"/></svg>Check everything</button>
+        </div>
+        <div class="tiles">
+          <div class="glass tile" data-go="wu">
+            <div class="k"><svg class="i"><use href="#i-win"/></svg>Windows Update</div>
+            <div class="v" id="tWu">—</div><div class="s" id="tWuS">Not checked yet</div>
+          </div>
+          <div class="glass tile" data-go="nv">
+            <div class="k"><svg class="i"><use href="#i-gpu"/></svg>NVIDIA Game Ready driver</div>
+            <div class="v" id="tNv">—</div><div class="s" id="tNvS">Not checked yet</div>
+          </div>
+          <div class="glass tile" data-go="wg">
+            <div class="k"><svg class="i"><use href="#i-up"/></svg>App updates</div>
+            <div class="v" id="tWg">—</div><div class="s" id="tWgS">Not checked yet</div>
+          </div>
+          <div class="glass tile" data-go="apps">
+            <div class="k"><svg class="i"><use href="#i-apps"/></svg>Installed apps</div>
+            <div class="v" id="tApps">—</div><div class="s" id="tAppsS">Not checked yet</div>
+          </div>
+          <div class="glass tile" data-go="clean">
+            <div class="k"><svg class="i"><use href="#i-broom"/></svg>Junk files</div>
+            <div class="v" id="tTemp">—</div><div class="s" id="tTempS">Not checked yet</div>
+            <div class="acts"><button class="btn sm" data-quick="temp">Clean now</button></div>
+          </div>
+          <div class="glass tile" data-go="clean">
+            <div class="k"><svg class="i"><use href="#i-bin"/></svg>Recycle Bin</div>
+            <div class="v" id="tRb">—</div><div class="s" id="tRbS">Not checked yet</div>
+            <div class="acts"><button class="btn sm" data-quick="rb">Empty now</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Windows Update -->
+      <section class="view" id="v-wu">
+        <div class="glass head">
+          <div class="titles"><h1>Windows Update</h1><span class="sub" id="wuSub">Updates Windows has ready for this PC</span></div>
+          <div class="grow"></div>
+          <button class="btn ghost" id="wuOpen"><svg class="i"><use href="#i-ext"/></svg>Open Windows Update</button>
+          <button class="btn" id="wuCheck"><svg class="i"><use href="#i-refresh"/></svg>Check</button>
+          <button class="btn primary" id="wuInstall" disabled><svg class="i"><use href="#i-down"/></svg>Install selected</button>
+        </div>
+        <div class="glass banner warn hidden" id="wuReboot"><svg class="i warn"><use href="#i-refresh"/></svg><span class="grow">Restart your PC to finish installing updates.</span></div>
+        <div class="glass prog hidden" id="wuProg"><div class="top"><span class="lbl">Installing updates</span><span class="nums"></span></div><div class="bar indet"><div class="fill"></div></div><div class="line"></div></div>
+        <div class="glass card" id="wuList"></div>
+      </section>
+
+      <!-- NVIDIA -->
+      <section class="view" id="v-nv">
+        <div class="glass head">
+          <div class="titles"><h1>NVIDIA driver</h1><span class="sub">Latest Game Ready driver for your graphics card</span></div>
+          <div class="grow"></div>
+          <button class="btn" id="nvCheck"><svg class="i"><use href="#i-refresh"/></svg>Check</button>
+        </div>
+        <div class="glass" id="nvBox"></div>
+        <div class="glass prog hidden" id="nvProg"><div class="top"><span class="lbl">Downloading driver</span><span class="nums"></span></div><div class="bar"><div class="fill"></div></div><div class="line">When the download finishes, NVIDIA's installer opens. Pick "Express" to keep your settings.</div></div>
+      </section>
+
+      <!-- App updates -->
+      <section class="view" id="v-wg">
+        <div class="glass head">
+          <div class="titles"><h1>App updates</h1><span class="sub">Installed apps with a newer version ready (from winget)</span></div>
+          <div class="grow"></div>
+          <button class="btn" id="wgCheck"><svg class="i"><use href="#i-refresh"/></svg>Check</button>
+          <button class="btn" id="wgAll" disabled>Update all</button>
+          <button class="btn primary" id="wgUpdate" disabled><svg class="i"><use href="#i-down"/></svg>Update selected</button>
+        </div>
+        <div class="glass prog hidden" id="wgProg"><div class="top"><span class="lbl">Updating apps</span><span class="nums"></span></div><div class="bar"><div class="fill"></div></div><div class="line"></div></div>
+        <div class="glass card" id="wgList"></div>
+      </section>
+
+      <!-- Installed apps -->
+      <section class="view" id="v-apps">
+        <div class="glass head">
+          <div class="titles"><h1>Installed apps</h1><span class="sub" id="appsSub">Everything in Control Panel's Programs list</span></div>
+          <div class="grow"></div>
+          <button class="btn" id="appsRefresh"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <div class="glass toolbar">
+          <input type="search" id="appsQ" placeholder="Search apps or publishers">
+          <select id="appsSort">
+            <option value="name">Sort: Name</option>
+            <option value="size">Sort: Size (largest first)</option>
+            <option value="date">Sort: Installed (newest first)</option>
+            <option value="publisher">Sort: Publisher</option>
+          </select>
+          <label class="tog"><input type="checkbox" id="appsHideSys" checked><span></span>Hide runtimes &amp; drivers</label>
+          <div class="grow"></div>
+          <span class="muted small" id="appsCount"></span>
+        </div>
+        <div class="glass card" id="appsList"></div>
+        <div class="glass selbar hidden" id="appsSel">
+          <span id="appsSelTxt"></span>
+          <a id="appsSelClear">Clear</a>
+          <div class="grow"></div>
+          <button class="btn bad" id="appsUninstall"><svg class="i"><use href="#i-bin"/></svg>Uninstall selected</button>
+        </div>
+      </section>
+
+      <!-- Clean up -->
+      <section class="view" id="v-clean">
+        <div class="glass head">
+          <div class="titles"><h1>Clean up</h1><span class="sub" id="junkSub">Junk files Windows, browsers and games leave behind</span></div>
+          <div class="grow"></div>
+          <button class="btn" id="cleanScan"><svg class="i"><use href="#i-refresh"/></svg>Rescan</button>
+          <button class="btn primary" id="junkClean" disabled><svg class="i"><use href="#i-broom"/></svg>Clean selected</button>
+        </div>
+        <div class="glass prog hidden" id="junkProg"><div class="top"><span class="lbl">Cleaning</span><span class="nums"></span></div><div class="bar"><div class="fill"></div></div><div class="line">Files that are in use are skipped.</div></div>
+        <div class="glass card" id="junkList"></div>
+        <div class="glass clean-card rb-row">
+          <div class="top">
+            <div class="badgeico" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)"><svg class="i"><use href="#i-bin"/></svg></div>
+            <div class="grow"><h2>Recycle Bin</h2><div class="muted small"><span id="rbItems">Scanning…</span> · all drives · emptying deletes them for good</div></div>
+            <div class="v" id="rbSize">—</div>
+            <button class="btn" id="rbEmpty"><svg class="i"><use href="#i-bin"/></svg>Empty</button>
+          </div>
+          <div class="res" id="rbRes"></div>
+        </div>
+      </section>
+
+      <!-- Cache viewer (CacheMonkey-style) -->
+      <section class="view" id="v-cache">
+        <div class="glass head">
+          <div class="titles"><h1>Cache viewer</h1><span class="sub" id="cvSub">Images, GIFs, videos and audio that apps keep in their caches, including ones deleted in the app</span></div>
+          <div class="grow"></div>
+          <button class="btn" id="cvAdd"><svg class="i"><use href="#i-plus"/></svg>Add folder</button>
+          <button class="btn" id="cvScan"><svg class="i"><use href="#i-refresh"/></svg>Scan</button>
+        </div>
+        <div class="glass toolbar cv-bar">
+          <label class="ckall" title="Select all shown"><input type="checkbox" id="cvAll"></label>
+          <select id="cvSrc"><option value="">All apps</option></select>
+          <div class="seg" id="cvKind"><button type="button" data-k="" class="on">All</button><button type="button" data-k="image">Images</button><button type="button" data-k="gif">GIFs</button><button type="button" data-k="video">Videos</button><button type="button" data-k="audio">Audio</button></div>
+          <select id="cvSort"><option value="new">Newest</option><option value="old">Oldest</option><option value="big">Largest</option><option value="small">Smallest</option></select>
+          <select id="cvMin"><option value="0">Any size</option><option value="10240">10 KB+</option><option value="102400">100 KB+</option><option value="1048576">1 MB+</option></select>
+          <span class="muted small" id="cvCount"></span>
+          <div class="grow"></div>
+          <button class="btn sm" id="cvSave" disabled><svg class="i"><use href="#i-save"/></svg>Save</button>
+          <button class="btn sm" id="cvDel" disabled><svg class="i"><use href="#i-bin"/></svg>Delete</button>
+        </div>
+        <div class="glass prog hidden" id="cvProg"><div class="top"><span class="lbl">Scanning caches</span><span class="nums"></span></div><div class="bar"><div class="fill"></div></div><div class="line"></div></div>
+        <div class="glass card" id="cvSources"></div>
+        <div class="cv-grid" id="cvGrid"></div>
+        <div class="cv-more hidden" id="cvMoreWrap"><button class="btn" id="cvMore">Show more</button></div>
+      </section>
+
+      <!-- Startup apps -->
+      <section class="view" id="v-startup">
+        <div class="glass head">
+          <div class="titles"><h1>Startup apps</h1><span class="sub">Programs that open when Windows starts. Turning one off doesn't uninstall it.</span></div>
+          <div class="grow"></div>
+          <button class="btn" id="stRefresh"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <div class="glass card" id="stList"></div>
+      </section>
+
+      <!-- Drivers -->
+      <section class="view" id="v-drv">
+        <div class="glass head">
+          <div class="titles"><h1>Drivers</h1><span class="sub">Your hardware drivers, and driver updates Windows has for them</span></div>
+          <div class="grow"></div>
+          <button class="btn" id="drvRefresh"><svg class="i"><use href="#i-refresh"/></svg>Check</button>
+        </div>
+        <div class="glass banner" id="drvIntel"></div>
+        <div class="glass card" id="drvUpd"></div>
+        <div class="glass toolbar">
+          <input type="search" id="drvQ" placeholder="Search devices">
+          <label class="tog"><input type="checkbox" id="drvMain" checked><span></span>Main hardware only</label>
+          <div class="grow"></div>
+          <span class="muted small" id="drvCount"></span>
+        </div>
+        <div class="glass card" id="drvList"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- Settings -->
+  <aside class="glass drawer" id="settings">
+    <div class="drawer-head"><h2>Settings</h2><button class="btn ghost sm" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
+    <h3>Look</h3>
+    <div class="row"><span>Style</span><div class="seg" id="uiSel"><button type="button" data-ui="glass">Glass</button><button type="button" data-ui="clean">Clean</button></div></div>
+    <div class="row" id="modeRow"><span>Clean mode</span><div class="seg" id="modeSel"><button type="button" data-m="light">Light</button><button type="button" data-m="system">System</button><button type="button" data-m="dark">Dark</button></div></div>
+    <h3>Startup</h3>
+    <label class="row"><span>Check everything when the app opens</span><label class="tog"><input type="checkbox" id="optAuto"><span></span></label></label>
+    <h3>Updates</h3>
+    <p class="muted small">Save a new <code>pc-housekeeping-update-vX.Y.Z.zip</code> in this folder and the app offers to install it.</p>
+    <div class="row"><span class="mono small" id="updDir" style="word-break:break-all"></span><button class="btn sm" id="updPick">Change</button></div>
+    <div class="row"><span id="updState" class="muted small">Up to date</span><span style="display:flex;gap:6px"><button class="btn sm ghost" id="updOpen">Open folder</button><button class="btn sm" id="updCheck">Check now</button></span></div>
+    <h3>About</h3>
+    <div class="row"><span>Version</span><span class="muted" id="aboutVer"></span></div>
+    <div class="row"><span>Running as administrator</span><span id="aboutAdmin" class="muted"></span></div>
+    <p class="muted small">App updates use Windows Package Manager (winget). The NVIDIA check asks NVIDIA's own driver service, the same one their website uses.</p>
+  </aside>
+
+  <!-- Uninstall modal -->
+  <div class="glass modal" id="unModal">
+    <div class="modal-head"><h2 id="unTitle">Uninstall apps</h2><button class="btn ghost sm" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="unBody"></div>
+    <div class="modal-foot" id="unFoot"></div>
+  </div>
+
+  <!-- Cache preview -->
+  <div class="glass modal cv-modal" id="cvModal">
+    <div class="modal-head"><h2 id="cvPTitle">Preview</h2><button class="btn ghost sm" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="cvPBody"></div>
+    <div class="modal-foot" id="cvPFoot"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../app/ui/app.js"></script><script src="drive.js"></script>
+<style>*{animation:none!important;transition:none!important}</style><script>setTimeout(()=>{document.getElementById("updateBar").classList.add("hidden");document.querySelector("#cvSrc + .dd").click()},20000)</script></body>
+</html>

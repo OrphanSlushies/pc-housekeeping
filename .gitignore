@@ -1,0 +1,5 @@
+node_modules/
+build/out/
+build/electron.zip
+build/tools/node_modules/
+*.log

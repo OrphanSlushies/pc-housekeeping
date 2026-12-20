@@ -1,0 +1,41 @@
+<!doctype html><html><body><pre id="out"></pre><script>
+const GLYPHS = { sparkle: { d: "M12 3.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z", fill: true } };
+function rgb(hex) { const h = hex.replace("#", ""); const n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mix(hex, other, t) { const a = rgb(hex), b = rgb(other); return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",") + ")"; }
+function squircle(ctx, x, y, w, n) { const cx = x + w / 2, cy = y + w / 2, r = w / 2, N = 160; ctx.beginPath();
+  for (let i = 0; i <= N; i++) { const t = (i / N) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+    const px = cx + r * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), py = cy + r * Math.sign(s) * Math.pow(Math.abs(s), 2 / n);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); } ctx.closePath(); }
+function rounded(ctx, x, y, w, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + w, r); ctx.arcTo(x + w, y + w, x, y + w, r); ctx.arcTo(x, y + w, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function geometry(S, target) {
+  if (target === "mac") { const w = S * 824 / 1024; return { x: (S - w) / 2, y: (S - w) / 2 - S * 0.008, w, shape: "squircle", shadow: S >= 32 }; }
+  if (target === "full") return { x: 0, y: 0, w: S, shape: "square", shadow: false };
+  const m = S <= 24 ? 0 : S * 0.04; return { x: m, y: m, w: S - 2 * m, shape: "round", shadow: false }; }
+function shapePath(ctx, g) { if (g.shape === "squircle") squircle(ctx, g.x, g.y, g.w, 5); else if (g.shape === "round") rounded(ctx, g.x, g.y, g.w, g.w * 0.225); else { ctx.beginPath(); ctx.rect(g.x, g.y, g.w, g.w); } }
+function drawIcon(canvas, spec, target) {
+  const S = canvas.width, ctx = canvas.getContext("2d"); ctx.clearRect(0, 0, S, S);
+  const g = geometry(S, target), acc = spec.accent; const tiny = S <= 24, small = S <= 40;
+  if (g.shadow) { ctx.save(); shapePath(ctx, g); ctx.shadowColor = "rgba(0,0,0,0.32)"; ctx.shadowBlur = S * 0.03; ctx.shadowOffsetY = S * 0.012; ctx.fillStyle = acc; ctx.fill(); ctx.restore(); }
+  ctx.save(); shapePath(ctx, g); ctx.clip();
+  const base = ctx.createLinearGradient(0, g.y, 0, g.y + g.w);
+  base.addColorStop(0, mix(acc, "#ffffff", 0.36)); base.addColorStop(0.55, acc); base.addColorStop(1, mix(acc, "#000000", 0.3));
+  ctx.fillStyle = base; ctx.fillRect(g.x, g.y, g.w, g.w);
+  const glow = ctx.createRadialGradient(g.x + g.w * 0.85, g.y + g.w * 1.02, 0, g.x + g.w * 0.85, g.y + g.w * 1.02, g.w * 0.75);
+  glow.addColorStop(0, mix(acc, "#ffffff", 0.25).replace("rgb", "rgba").replace(")", ",0.45)")); glow.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = glow; ctx.fillRect(g.x, g.y, g.w, g.w);
+  if (!tiny) { ctx.beginPath(); ctx.ellipse(g.x + g.w / 2, g.y - g.w * 0.12, g.w * 0.78, g.w * 0.56, 0, 0, Math.PI * 2);
+    const hl = ctx.createLinearGradient(0, g.y, 0, g.y + g.w * 0.44); hl.addColorStop(0, "rgba(255,255,255,0.42)"); hl.addColorStop(1, "rgba(255,255,255,0.04)"); ctx.fillStyle = hl; ctx.fill(); }
+  ctx.restore();
+  if (!tiny && g.shape !== "square") { ctx.save(); shapePath(ctx, g); ctx.clip(); const lw = Math.max(1, S * 0.008);
+    const rim = ctx.createLinearGradient(0, g.y, 0, g.y + g.w); rim.addColorStop(0, "rgba(255,255,255,0.7)"); rim.addColorStop(0.5, "rgba(255,255,255,0.18)"); rim.addColorStop(1, "rgba(255,255,255,0.32)");
+    ctx.lineWidth = lw * 2; ctx.strokeStyle = rim; shapePath(ctx, g); ctx.stroke(); ctx.restore(); }
+  const box = g.w * (spec.scale || 56) / 100, ox = g.x + (g.w - box) / 2, oy = g.y + (g.w - box) / 2;
+  ctx.save(); if (!tiny) { ctx.shadowColor = "rgba(0,0,0,0.25)"; ctx.shadowBlur = Math.max(1, g.w * 0.035); ctx.shadowOffsetY = Math.max(0.5, g.w * 0.014); }
+  const gl = GLYPHS[spec.glyph], k = box / 24; ctx.translate(ox, oy); ctx.scale(k, k); const p = new Path2D(gl.d);
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#ffffff"; ctx.fillStyle = "#ffffff"; ctx.lineWidth = 2.1 * (tiny ? 1.35 : small ? 1.18 : 1);
+  if (gl.fill) { ctx.fill(p); ctx.lineWidth = 1.4; } ctx.stroke(p); ctx.restore(); }
+const spec = { accent: "#8b5cf6", glyph: "sparkle", scale: 56 };
+const out = {};
+for (const S of [16, 24, 32, 48, 64, 128, 256, 512]) { const c = document.createElement("canvas"); c.width = c.height = S; drawIcon(c, spec, "tile"); out["tile" + S] = c.toDataURL(); }
+document.getElementById("out").textContent = JSON.stringify(out);
+</script></body></html>

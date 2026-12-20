@@ -1,0 +1,52 @@
+1.3.1
+- Dropdown menus (app, sort and size pickers) are now glass menus that match the app instead of the plain Windows list. Arrow keys, Enter and Esc work in them.
+- Cache viewer toolbar fits on one line.
+
+1.3.0
+- New Cache viewer page (like CacheMonkey). It finds images, GIFs, videos and audio that Discord, Chrome, Edge, Brave, Opera, Slack, Teams, Steam, Spotify and other apps keep in their caches. That includes pictures that were deleted in the app but are still cached.
+- Filter by app, type and size, and sort by date or size. Click a tile to preview it, then save it, delete it or show the file.
+- Select several tiles and Save them to Pictures\Cache Finds (Shift+click Save to pick a folder) or Delete them.
+- The App caches list shows each cache's size, with Open and Clear buttons. Close an app before clearing its cache.
+- Add folder lets you look through any other folder too.
+
+1.2.9
+- The title, search and filter bars stay put on every page. Lists scroll underneath and fade out under them, so no corners peek out.
+- Softer card shadows that no longer cut off at the right edge.
+- Drivers: the device search bar now sits right under the title.
+
+1.2.8
+- Name and icon can now come from App Icon Kit. Rename PC Housekeeping or change its icon there and press Save:
+  the title bar, window title, taskbar icon and update bar change a few seconds later, no restart needed.
+  (The icon on the .exe file itself only changes with a full package.)
+
+1.2.7
+- App updates shows each app's real icon, matched to its entry in Installed apps.
+- Each page's title bar (title and its buttons) stays at the top while you scroll.
+
+1.2.6
+- Pages fit the window when you resize it. Installed apps hides less important columns as the window gets narrower and shows publisher and version under the name instead.
+- The sidebar shrinks to icons in narrow windows (hover an icon for its name). The window can now be made smaller.
+- App icons: Adobe and other apps that showed a blank page icon now show their real icon when one can be found.
+- Version numbers with letters (like 2.1-beta) compare correctly.
+
+1.2.5
+- Clean up: click What, Files or Size to sort (biggest first by default). Windows Update lists biggest first too.
+- More room between the page and the scroll bar.
+- New icon from your App Icon Kit (violet, sparkle). Change it in the kit any time and ask Claude to rebuild.
+
+1.2.4
+- Test update: if you're reading this after clicking Install update, the updater works.
+
+1.2.2 / 1.2.3
+- Drivers: Intel chipset files no longer show as "58 years old". Intel stamps them with a fake 1968 date on purpose (and Windows built-in drivers use 2006), so they now say "No date" instead of being flagged as old.
+- Fixed: Install update got stuck on "Installing…". The updater is now started through Windows' own Start-Process, and the app waits up to 30 seconds for it.
+
+1.2.1
+- Fixed: Install update closed the app without updating or reopening it. The updater now starts in a way Windows can't block, and the app only closes once the updater is running.
+
+1.2.0
+- Fixed: the NVIDIA driver check showed "loadGpuData is not defined".
+- Minimize, maximize and close now match the app's look (Glass or Clean).
+- Clean up, CCleaner-style: browser caches (Chrome, Edge, Brave, Opera, Firefox), Windows temp, thumbnail cache, Windows Update downloads, Delivery Optimization, crash dumps, Windows logs and graphics shader caches. Tick what to clean; your picks are remembered.
+- New Startup apps page: turn programs that launch with Windows on or off (same switch Task Manager uses).
+- New Drivers page: every hardware driver with its age, driver updates from Windows Update with an Install button, and Intel Driver & Support Assistant (install or scan).
