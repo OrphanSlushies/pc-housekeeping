@@ -1,3 +1,12 @@
+1.4.0
+- New Disk space page (like WinDirStat). Each drive shows a usage ring. Scan a drive or any folder, then see what takes the space as a clickable ring chart plus a list sorted by size, name or file count.
+- Click a folder (in the chart or the list) to go inside it and get a new chart. Use Up, the path bar or the middle of the chart to go back.
+- Each row can be shown in File Explorer or moved to the Recycle Bin (Windows and system folders are protected).
+- A File types chart shows which kinds of files use the most space.
+
+1.3.2
+- Keeps updating after you rename it in App Icon Kit: the updater now restarts the renamed .exe (for example "PC Cleaner.exe") instead of looking for "PC Housekeeping.exe", and a full update keeps your name.
+
 1.3.1
 - Dropdown menus (app, sort and size pickers) are now glass menus that match the app instead of the plain Windows list. Arrow keys, Enter and Esc work in them.
 - Cache viewer toolbar fits on one line.

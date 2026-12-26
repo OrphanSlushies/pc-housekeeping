@@ -1,6 +1,7 @@
 // PC Housekeeping — main process. All Windows work happens here (PowerShell, winget, file system).
 const { app, BrowserWindow, ipcMain, shell, nativeImage, protocol, dialog } = require('electron');
 const cache = require('./cache');
+const disk = require('./disk');
 const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -779,7 +780,7 @@ async function installUpdate(file) {
   const logFile = path.join(os.tmpdir(), 'pc-housekeeping-update.log');
   // Run the updater as an encoded command (not -File), so PowerShell's script execution policy can't block it.
   let body = await fsp.readFile(path.join(__dirname, 'updater.ps1'), 'utf8');
-  body = body.replace(/^param\([\s\S]*?\n\)\s*$/m, `$Zip = ${psStr(file)}\n$AppDir = ${psStr(appDir)}\n$WaitPid = ${process.pid}\n$Nonce = ${psStr(nonce)}\n`);
+  body = body.replace(/^param\([\s\S]*?\n\)\s*$/m, `$Zip = ${psStr(file)}\n$AppDir = ${psStr(appDir)}\n$WaitPid = ${process.pid}\n$Nonce = ${psStr(nonce)}\n$ExeName = ${psStr(path.basename(process.execPath))}\n`);
   // Start-Process (ShellExecute) gives the updater its own independent, hidden PowerShell.
   // (A detached child_process.spawn of powershell.exe never ran on Windows.) The body is passed
   // as -EncodedCommand, so the script execution policy doesn't apply.
@@ -990,6 +991,45 @@ handle('cache:addDir', async () => {
   return r.filePaths[0];
 });
 handle('cache:removeDir', (dir) => { const st = loadSettings(); st.cacheDirs = (st.cacheDirs || []).filter((d) => d !== dir); saveSettings(st); return true; });
+
+/* ───────────────────────── Disk space (WinDirStat-style) ───────────────────────── */
+const DRIVES_LIST = String.raw`
+$ErrorActionPreference = 'SilentlyContinue'
+$d = @(Get-CimInstance Win32_LogicalDisk | Where-Object { $_.DriveType -in 2,3 -and $_.Size } | ForEach-Object {
+  [pscustomobject]@{ id = $_.DeviceID; label = [string]$_.VolumeName; size = [double]$_.Size; free = [double]$_.FreeSpace; fs = [string]$_.FileSystem; removable = ($_.DriveType -eq 2) } })
+'@@R ' + (ConvertTo-Json -Compress -InputObject $d)
+`;
+const isProtectedPath = (p) => {
+  const n = path.resolve(String(p || '')).replace(/[\\/]+$/, '').toLowerCase();
+  const W = (env('SystemRoot') || 'C:\\Windows').toLowerCase();
+  const list = [W, (env('ProgramFiles') || 'C:\\Program Files').toLowerCase(), (env('ProgramFiles(x86)') || 'C:\\Program Files (x86)').toLowerCase(),
+    (env('ProgramData') || 'C:\\ProgramData').toLowerCase(), path.dirname(os.homedir()).toLowerCase(), os.homedir().toLowerCase(),
+    path.join(os.homedir(), 'AppData').toLowerCase(), path.join(os.homedir(), 'AppData', 'Local').toLowerCase(), path.join(os.homedir(), 'AppData', 'Roaming').toLowerCase()];
+  if (/^[a-z]:$/.test(n)) return true; // a whole drive
+  if (list.includes(n)) return true;
+  if (n === W || n.startsWith(W + '\\')) return true; // anything inside Windows
+  return /\\(\$recycle\.bin|system volume information|recovery|boot)$/i.test(n) || /\\(pagefile|hiberfil|swapfile)\.sys$/i.test(n);
+};
+handle('disk:drives', () => runPs(DRIVES_LIST));
+handle('disk:scan', (p) => {
+  if (!p || !/^[a-z]:\\/i.test(p)) throw new Error('Pick a drive or folder to scan');
+  return disk.scan(p, (pr) => send('disk:progress', pr));
+});
+handle('disk:pick', async () => {
+  const r = await dialog.showOpenDialog(win, { title: 'Scan a folder', properties: ['openDirectory'] });
+  return r.canceled ? null : r.filePaths[0];
+});
+handle('disk:cancel', () => disk.cancel());
+handle('disk:view', (p, depth) => disk.view(p, Math.max(1, Math.min(4, depth || 3))));
+handle('disk:types', () => disk.typeStats(14));
+handle('disk:reveal', (p) => { shell.showItemInFolder(p); return true; });
+handle('disk:open', (p) => shell.openPath(p));
+handle('disk:trash', async (p, size, count) => {
+  if (isProtectedPath(p)) throw new Error("That's a Windows or system folder, so it can't be deleted from here.");
+  await shell.trashItem(p);
+  disk.forget(p, size || 0, count || 1);
+  return true;
+});
 
 if (process.env.HK_TEST) { /* test harness */ } else if (!app.requestSingleInstanceLock()) app.quit();
 else {

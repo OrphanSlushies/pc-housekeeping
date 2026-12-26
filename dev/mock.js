@@ -66,6 +66,20 @@
       { name: 'Realtek High Definition Audio', provider: 'Realtek Semiconductor Corp.', maker: 'Realtek', version: '6.0.9239.1', date: '2021-08-10', cls: 'MEDIA' },
       { name: 'Intel(R) Management Engine Interface #1', provider: 'Intel', maker: 'Intel', version: '2251.4.2.0', date: '2019-02-14', cls: 'SYSTEM' } ] }), installIntel: async () => true, onProgress: on('drv') },
     win: async () => false, onMax: () => () => {},
+    disk: (() => {
+      const mk = (base, names, depth) => names.map((n, i) => { const size = Math.round(9e10 / Math.pow(i + 1.6, 1.7) / Math.pow(4, depth)); return { name: n, path: base + '\\' + n, dir: true, size, files: Math.round(size / 3e6),
+        children: depth < 2 ? mk(base + '\\' + n, ['Library', 'Cache', 'Games', 'Media', 'Data', 'Logs', 'Temp'].slice(0, 6 - depth), depth + 1) : undefined }; });
+      const top = mk('C:', ['Users', 'Program Files', 'Windows', 'ProgramData', 'Program Files (x86)', 'XboxGames', 'hiberfil'], 0);
+      top.push({ name: 'pagefile.sys', path: 'C:\\pagefile.sys', dir: false, size: 17e9 }, { name: '1,204 smaller files', path: 'C:\\', dir: false, small: true, size: 3e8, files: 1204 });
+      const size = top.reduce((n, c) => n + c.size, 0);
+      return {
+        drives: async () => [{ id: 'C:', label: 'Windows', size: 2e12, free: 6.1e11, fs: 'NTFS' }, { id: 'D:', label: 'Games', size: 4e12, free: 3.2e11, fs: 'NTFS' }, { id: 'E:', label: '', size: 1.2e11, free: 1e11, removable: true }],
+        scan: async (p) => { await wait(600); return { path: p, size, files: 812345, dirs: 120222, seconds: 48 }; },
+        view: async (p) => ({ path: p, root: 'C:\\', name: 'C:', size, files: 812345, children: top }),
+        types: async () => [['', 4e11], ['dll', 1.2e11], ['mp4', 9e10], ['exe', 6e10], ['pak', 5e10], ['jpg', 2e10], ['log', 9e9]].map(([ext, s], i) => ({ ext, size: s, files: 1000 * (9 - i) })),
+        pick: async () => null, cancel: async () => true, reveal: async () => true, open: async () => true, trash: async () => true, onProgress: () => () => {},
+      };
+    })(),
     cache: {
       scan: async () => { await wait(800); const kinds = ['image', 'image', 'gif', 'video', 'image', 'audio']; const ext = { image: 'png', gif: 'gif', video: 'mp4', audio: 'mp3' };
         return { sources: [

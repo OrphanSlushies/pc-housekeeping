@@ -34,6 +34,11 @@ contextBridge.exposeInMainWorld('hk', {
     clear: (src) => call('cache:clear', src), reveal: (id) => call('cache:reveal', id), openDir: (src) => call('cache:openDir', src),
     addDir: () => call('cache:addDir'), removeDir: (d) => call('cache:removeDir', d), onProgress: (fn) => on('cache:progress', fn),
   },
+  disk: {
+    drives: () => call('disk:drives'), scan: (p) => call('disk:scan', p), pick: () => call('disk:pick'), cancel: () => call('disk:cancel'),
+    view: (p, d) => call('disk:view', p, d), types: () => call('disk:types'), reveal: (p) => call('disk:reveal', p), open: (p) => call('disk:open', p),
+    trash: (p, size, count) => call('disk:trash', p, size, count), onProgress: (fn) => on('disk:progress', fn),
+  },
   rb: { query: () => call('rb:query'), empty: () => call('rb:empty') },
   open: (url) => call('open:external', url),
   overlay: (o) => call('win:overlay', o),
